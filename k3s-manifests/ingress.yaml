@@ -1,0 +1,16 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ai-diagnostics-ingress
+spec:
+  rules:
+    - host: ai-diagnostics.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ai-diagnostics-svc
+                port:
+                  number: 8080
